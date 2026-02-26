@@ -34,8 +34,8 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/chatfire-AI/huobao-novel.git
-cd huobao-novel
+git clone https://github.com/kegeai888/kunkun-novel.git
+cd kunkun-novel
 
 # 安装依赖
 pnpm install
