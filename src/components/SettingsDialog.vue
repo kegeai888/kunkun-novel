@@ -16,36 +16,20 @@ const message = useMessage()
 
 // Channel configurations - 渠道配置
 const channels = [
-  { 
-    id: 'chatfire', 
-    name: 'Chatfire',
-    baseUrl: 'https://api.chatfire.site/v1',
+  {
+    id: 'aikegeai',
+    name: 'AI国际',
+    baseUrl: 'https://ai.kegeai.top',
     models: [
-      // 'gpt-4o',
-      // 'claude-sonnet-4-5-20250929',
-      // 'kimi-k2-thinking',
       'gemini-3-flash-preview',
       'doubao-seed-1-8-251228',
       'gemini-3-pro-preview',
-      // 'gemini-2.5-pro'
     ]
   },
-  // { 
-  //   id: 'openai', 
-  //   name: 'OpenAI',
-  //   baseUrl: 'https://api.openai.com/v1',
-  //   models: ['gpt-5.2', 'gpt-4o', 'gpt-4o-mini']
-  // },
-  // { 
-  //   id: 'gemini', 
-  //   name: 'Google Gemini',
-  //   baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-  //   models: ['gemini-2.5-pro', 'gemini-3-pro-preview']
-  // }
 ]
 
 // Current channel - 当前渠道
-const currentChannel = ref('chatfire')
+const currentChannel = ref('aikegeai')
 
 // Channel options for select - 渠道选项
 const channelOptions = channels.map(c => ({ label: c.name, value: c.id }))
@@ -59,8 +43,8 @@ const currentChannelModels = computed(() => {
 
 // Initialize with default values - 使用默认值初始化
 const localConfig = ref({
-  channel: 'chatfire',
-  baseUrl: 'https://api.chatfire.site/v1',
+  channel: 'aikegeai',
+  baseUrl: 'https://ai.kegeai.top',
   apiKey: '',
   model: 'gemini-3-flash-preview',
   temperature: 0.7,
@@ -143,7 +127,12 @@ async function testConnection() {
 }
 
 function goToGetKey() {
-  window.open('https://api.chatfire.site/login?inviteCode=EEE80324', '_blank')
+  const url = 'https://ai.kegeai.top/register?aff=78Gs'
+  if (window.electronAPI) {
+    window.electronAPI.shell.openExternal(url)
+  } else {
+    window.open(url, '_blank')
+  }
 }
 </script>
 
@@ -241,8 +230,8 @@ function goToGetKey() {
     <template #footer>
       <div class="flex justify-between">
         <n-space>
-          <n-button @click="goToGetKey" tertiary>
-            获取 Key
+          <n-button @click="goToGetKey" tertiary style="color: #ff8c00;">
+            获取API Key
           </n-button>
           <!-- <n-button @click="testConnection" tertiary>
             <template #icon>

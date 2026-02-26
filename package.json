@@ -1,17 +1,21 @@
 {
   "name": "novel_generator",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.1",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "electron:build": "vite build && electron-builder"
   },
   "dependencies": {
     "@vicons/ionicons5": "^0.12.0",
     "axios": "^1.13.2",
     "echarts": "^6.0.0",
+    "electron-store": "^11.0.2",
     "naive-ui": "^2.40.1",
     "pinia": "^3.0.4",
     "vue": "^3.5.12",
@@ -20,8 +24,43 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.1.4",
     "autoprefixer": "^10.4.23",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.2.0",
+    "electron-builder": "^26.8.1",
     "postcss": "^8.5.6",
     "tailwindcss": "3",
-    "vite": "^5.4.10"
+    "vite": "^5.4.10",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.kunkun.novel",
+    "productName": "坤坤AI小说制造机",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "artifactName": "kunkun-novel-v${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "artifactName": "kunkun-novel-v${version}-win-x64.${ext}"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
   }
 }

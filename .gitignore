@@ -1,2 +1,9 @@
 node_modules
 dist
+.DS_Store
+build
+electron
+release
+*.log
+.env
+.env.local

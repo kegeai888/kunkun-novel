@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/huobao-novel/',
+  base: process.env.ELECTRON ? './' : '/huobao-novel/',
   plugins: [vue()],
   server: {
     host: '0.0.0.0',

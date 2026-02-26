@@ -21,10 +21,10 @@ const showSettings = ref(false)
           @click="router.push('/')"
         >
           <div class="w-10 h-10 rounded-xl  flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-all duration-300 group-hover:scale-105">
-            <img src="@/assets/logo.png" />
+            <img src="@/assets/logo-kk.png" class="w-full h-full rounded-xl object-cover" />
           </div>
           <div>
-            <h1 class="text-lg font-bold bg-gradient-to-r from-gray-800 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">AI 小说生成器</h1>
+            <h1 class="text-lg font-bold bg-gradient-to-r from-gray-800 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">坤坤AI小说制造机</h1>
             <p class="text-xs text-gray-400 dark:text-gray-500">Novel Generator</p>
           </div>
         </div>

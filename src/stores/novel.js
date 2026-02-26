@@ -1,13 +1,25 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { storage } from '@/utils/storage-adapter'
 
 // Novel project store - 小说项目状态管理
 export const useNovelStore = defineStore('novel', () => {
   // State
-  const projects = ref(JSON.parse(localStorage.getItem('novel_projects') || '[]'))
+  const projects = ref([])
   const currentProject = ref(null)
   const isGenerating = ref(false)
   const generationProgress = ref('')
+
+  // 初始化：从存储加载数据
+  const initialized = ref(false)
+  async function initialize() {
+    if (!initialized.value) {
+      const data = await storage.get('novel_projects')
+      projects.value = data || []
+      initialized.value = true
+    }
+  }
+  initialize()
 
   // Getters
   const projectList = computed(() => projects.value)
@@ -86,8 +98,8 @@ export const useNovelStore = defineStore('novel', () => {
   }
 
   // Save to localStorage - 保存到本地存储
-  function saveToStorage() {
-    localStorage.setItem('novel_projects', JSON.stringify(projects.value))
+  async function saveToStorage() {
+    await storage.set('novel_projects', projects.value)
   }
 
   // Set generation state - 设置生成状态
